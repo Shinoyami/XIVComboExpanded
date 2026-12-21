@@ -1026,6 +1026,12 @@ public enum CustomComboPreset
     [CustomComboInfo("Bow Shock into Blasting Zone", "Replace Bow Shock with Danger Zone or Blasting Zone when the level-appropriate action is available.", GNB.JobID)]
     GunbreakerBowShockDangerZoneFeature = 3728,
 
+    [SectionCombo("Single Target")]
+    [IconsCombo([GNB.SonicBreak, UTL.ArrowLeft, GNB.DoubleDown, UTL.Blank, GNB.Buffs.NoMercy, UTL.Checkmark])]
+    [AccessibilityCustomCombo]
+    [CustomComboInfo("Sonic Break into Double Down", "Replace Sonic Break with Double Down while No Mercy is active, at level 90 or above, when Double Down is available and at least 2 cartridges are held.", GNB.JobID)]
+    GunbreakerSonicBreakDoubleDownFeature = 3729,
+
     [IconsCombo([GNB.Continuation, UTL.ArrowLeft, GNB.DangerZone, UTL.Cycle, GNB.SonicBreak, UTL.Cycle, GNB.DoubleDown, GNB.GnashingFang, GNB.BurstStrike, UTL.Cycle, GNB.DoubleDown, GNB.FatedCircle, UTL.Cycle, GNB.ReignOfBeasts])]
     [SectionCombo("Alternative Playstyle")]
     [SecretCustomCombo]

@@ -297,6 +297,25 @@ internal class GunbreakerBowShockDangerZone : CustomCombo
     }
 }
 
+internal class GunbreakerSonicBreakDoubleDown : CustomCombo
+{
+    protected internal override CustomComboPreset Preset { get; } = CustomComboPreset.GunbreakerSonicBreakDoubleDownFeature;
+
+    protected override ComboAction Invoke(uint actionID, uint lastComboMove, float comboTime, byte level)
+    {
+        if (actionID == GNB.SonicBreak &&
+            level >= GNB.Levels.DoubleDown &&
+            HasEffect(GNB.Buffs.NoMercy))
+        {
+            var gauge = GetJobGauge<GNBGauge>();
+            if (gauge.Ammo >= 2 && IsCooldownUsable(GNB.DoubleDown))
+                return OriginalHook(GNB.DoubleDown);
+        }
+
+        return actionID;
+    }
+}
+
 internal class GunbreakerDemonSlaughter : CustomCombo
 {
     protected internal override CustomComboPreset Preset { get; } = CustomComboPreset.GunbreakerDemonSlaughterCombo;
