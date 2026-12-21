@@ -305,7 +305,8 @@ internal class GunbreakerSonicBreakDoubleDown : CustomCombo
     {
         if (actionID == GNB.SonicBreak &&
             level >= GNB.Levels.DoubleDown &&
-            HasEffect(GNB.Buffs.NoMercy))
+            HasEffect(GNB.Buffs.NoMercy) &&
+            IsCooldownUsable(GNB.DoubleDown))
             return OriginalHook(GNB.DoubleDown);
 
         return actionID;
