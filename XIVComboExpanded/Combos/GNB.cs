@@ -306,11 +306,7 @@ internal class GunbreakerSonicBreakDoubleDown : CustomCombo
         if (actionID == GNB.SonicBreak &&
             level >= GNB.Levels.DoubleDown &&
             HasEffect(GNB.Buffs.NoMercy))
-        {
-            var gauge = GetJobGauge<GNBGauge>();
-            if (gauge.Ammo >= 2 && IsCooldownUsable(GNB.DoubleDown))
-                return OriginalHook(GNB.DoubleDown);
-        }
+            return OriginalHook(GNB.DoubleDown);
 
         return actionID;
     }
